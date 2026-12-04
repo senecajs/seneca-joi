@@ -2,7 +2,7 @@
 'use strict'
 
 const { describe, it } = require('node:test')
-const Assert = require('node:assert')
+const Assert = require('node:assert/strict')
 const Seneca = require('seneca')
 
 const Joi = require('@hapi/joi')
@@ -227,8 +227,9 @@ describe('joi', function () {
     Assert.equal('b', err.details.props[0].path)
 
     // Shape meaning: an object whose c is a number, 2 by default.
+    // The pattern parser makes b an object with a null prototype.
     out = await seneca.post('a:2,b:{c:3}')
-    Assert.deepEqual({ b: { c: 3 } }, out)
+    Assert.deepEqual({ b: { __proto__: null, c: 3 } }, out)
     out = await seneca.post('a:2')
     Assert.deepEqual({ b: { c: 2 } }, out)
     await invalid(seneca, 'a:2,b:1')

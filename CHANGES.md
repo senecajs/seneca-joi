@@ -71,6 +71,12 @@ published; its changes are part of this release.
   runnable examples in `docs/examples/`. The guide for validating
   without the plugin now describes Seneca 4's shape validation
   (`docs/how-to/migrate-to-shape-validation.md`).
+* The repository has an `.nvmrc` that selects Node.js 24.
+* The tests and the `test-rules.js` example use `node:assert/strict`
+  instead of `node:assert`. In the `shape-only` test the reply for
+  `a:2,b:{c:3}` is `{ b: { c: 3 } }` where `b` has a null prototype, as
+  the pattern parser makes it; the loose check ignored prototypes. The
+  other checks are unchanged.
 
 ## 20160906: 1.0.0
 
