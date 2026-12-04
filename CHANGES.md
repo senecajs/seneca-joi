@@ -71,6 +71,7 @@ published; its changes are part of this release.
   runnable examples in `docs/examples/`. The guide for validating
   without the plugin now describes Seneca 4's shape validation
   (`docs/how-to/migrate-to-shape-validation.md`).
+* The repository has an `.nvmrc` that selects Node.js 24.
 
 ## 20160906: 1.0.0
 
