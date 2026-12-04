@@ -133,7 +133,7 @@ node:test file:
 
 ```js
 const { test } = require('node:test')
-const assert = require('node:assert')
+const assert = require('node:assert/strict')
 
 test('price needs an item', async () => {
   const seneca = Seneca({ log: 'silent' }).use(SenecaJoi)
