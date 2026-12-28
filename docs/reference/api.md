@@ -107,7 +107,7 @@ const SenecaJoi = require('@seneca/joi')
 | Export | Description |
 | ------ | ----------- |
 | `SenecaJoi` | The plugin definition function, for `seneca.use`. |
-| `SenecaJoi.Joi` | The `@hapi/joi` 17 copy the plugin compiles rules with. Build rules with it. |
+| `SenecaJoi.Joi` | The `joi` 18 copy the plugin compiles rules with. Build rules with it. |
 | `SenecaJoi.preload` | The preload function, called by Seneca. |
 | `SenecaJoi.intern.is_parambulator` | The detection function used by the `legacy` option. |
 

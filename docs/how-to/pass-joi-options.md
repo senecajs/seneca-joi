@@ -23,7 +23,7 @@ Seneca({ plugin: { joi: { joi: { abortEarly: false } } } }).use('@seneca/joi')
 The object is passed unchanged as the second argument of
 `schema.validate(msg, options)` for every validated action, so it accepts
 every option of Joi's `validate` method (see the
-[Joi 17 API](https://hapi.dev/module/joi/api/?v=17.1.1)). The options
+[Joi API](https://joi.dev/api/)). The options
 that matter most for messages:
 
 | Option | Joi default | Effect on messages |

@@ -5,7 +5,7 @@ const { describe, it } = require('node:test')
 const Assert = require('node:assert/strict')
 const Seneca = require('seneca')
 
-const Joi = require('@hapi/joi')
+const Joi = require('joi')
 const JoiPlugin = require('..')
 
 describe('joi', function () {

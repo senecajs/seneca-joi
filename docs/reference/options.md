@@ -21,7 +21,7 @@ options: an unknown option is ignored without an error.
 
 Passed unchanged as the second argument of `schema.validate(msg, joi)`,
 where `schema` is the compiled schema of the matched action. Any option
-accepted by Joi 17's `validate` can be set: `abortEarly`, `convert`,
+accepted by Joi 18's `validate` can be set: `abortEarly`, `convert`,
 `presence`, `allowUnknown`, `messages`, `errors`, and so on. Because the
 result of `validate` is discarded, options that change the returned
 value (`stripUnknown`, defaults, conversion) do not change the message
