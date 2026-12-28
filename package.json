@@ -29,7 +29,7 @@
     "joi"
   ],
   "dependencies": {
-    "@hapi/joi": "^17.1.1"
+    "joi": "^18.3.2"
   },
   "peerDependencies": {
     "seneca": "^4.0.0"

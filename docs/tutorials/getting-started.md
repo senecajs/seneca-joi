@@ -64,7 +64,7 @@ seneca.act('role:shop,cmd:price,item:apple,quantity:3', function (err, out) {
 
 Three things to notice:
 
-* `SenecaJoi.Joi` is the plugin's own copy of `@hapi/joi` 17. Rules must
+* `SenecaJoi.Joi` is the plugin's own copy of `joi` 18. Rules must
   be built with it, because Joi refuses to combine schemas from
   different Joi copies.
 * `.use(SenecaJoi)` comes before `seneca.add`. The plugin registers

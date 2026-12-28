@@ -55,11 +55,15 @@ published; its changes are part of this release.
   a pattern is an instance check for the shape. The `no-joi` test now
   asserts this.
 * A `joi$` value that is not a function is ignored instead of throwing.
-* New export: `require('@seneca/joi').Joi` is the `@hapi/joi` copy the
-  plugin compiles rules with. Joi refuses to mix schemas from different
-  copies, so build rules with it. `@hapi/joi` 17 stays the dependency:
-  the `joi` package is a different copy that cannot be mixed with
-  existing `@hapi/joi` rules.
+* Breaking: the plugin uses `joi` `^18.3.2`. It used `@hapi/joi` 17, which
+  is retired and has a high security advisory. Joi refuses to mix schemas
+  from different versions, so an action whose rules were built with
+  `require('@hapi/joi')` now rejects every message with
+  `joi_invalid_rules`. Build the rules with `require('@seneca/joi').Joi`.
+  See the [Joi change log](https://joi.dev/resources/changelog/) for what
+  changed in Joi itself.
+* New export: `require('@seneca/joi').Joi` is the `joi` copy the plugin
+  compiles rules with.
 * Tests use `node:test`; coveralls and Travis CI removed. Tested with
   Seneca 4.0.0 on Node.js 26. `seneca-promisify` is no longer used:
   promises are built into Seneca 4.

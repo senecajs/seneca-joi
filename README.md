@@ -24,7 +24,7 @@ npm install seneca@^4 @seneca/joi
 
 Seneca is a peer dependency: `seneca` `^4.0.0`. Load the plugin with
 `seneca.use('@seneca/joi')` or `seneca.use(require('@seneca/joi'))`.
-The plugin brings its own copy of `@hapi/joi` 17 and exports it as
+The plugin brings its own copy of `joi` 18 and exports it as
 `require('@seneca/joi').Joi`; build your rules with that copy, because
 Joi refuses to mix schemas from different Joi versions. Seneca 4 can
 also validate messages without this plugin, with its own shape
@@ -188,19 +188,19 @@ The repository commits no `package-lock.json`.
 the replacement for parambulator based
 validation (see the [change log](CHANGES.md)). Version 7 moved to
 `@hapi/joi` 17. Version 8 is the first release as `@seneca/joi`: it
-supports Seneca 4 only, validates the Joi rules of an action, and
-leaves its other rules to the shape validation that Seneca 4 builds in.
+supports Seneca 4 only, uses `joi` 18, validates the Joi rules of an
+action, and leaves its other rules to the shape validation that Seneca 4
+builds in.
 
 | Package | Seneca | Node.js | Notes |
 | ------- | ------ | ------- | ----- |
 | `@seneca/joi` 8.x | 4 | 24 or later | Joi validates Joi rules; other rules stay with Seneca's shape. |
 | `seneca-joi` 7.0.x | 3.x before Gubu message validation | 8 to 13 | Broken on 3.38: Joi schemas were compiled as Gubu shapes. |
 
-The `@hapi/joi` package is deprecated in favour of `joi`, but the two are
-different copies and Joi refuses to mix their schemas. The plugin stays
-on `@hapi/joi@17.1.1`, the last release of that package, so that
-existing rules keep working; `require('@seneca/joi').Joi` gives you the
-right copy.
+The `@hapi/joi` package is retired; `joi` is its successor. Joi refuses to
+mix schemas from the two, so rules built with `require('@hapi/joi')` do
+not work with version 8 of the plugin. `require('@seneca/joi').Joi` gives
+you the right copy.
 
 Licensed under [MIT][].
 

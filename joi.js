@@ -1,7 +1,7 @@
 /* Copyright (c) 2016-2026 Richard Rodger and other contributors, MIT License */
 'use strict'
 
-var Joi = require('@hapi/joi')
+var Joi = require('joi')
 
 module.exports = joi
 

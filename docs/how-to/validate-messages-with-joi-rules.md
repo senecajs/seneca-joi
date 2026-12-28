@@ -19,12 +19,11 @@ Load the plugin before adding the actions it should validate. It is a
 `preload` plugin: it registers an action modifier when `use` is called,
 and the modifier runs for every action added after that.
 
-Build the rules with `SenecaJoi.Joi`, the plugin's own copy of
-`@hapi/joi` 17. Joi refuses to combine schemas from different Joi copies
-(`Cannot mix different versions of joi schemas`). `require('@hapi/joi')`
-also works when it resolves to the same version; `@hapi/joi@17.1.1` is
-the last release of that package, so a `^17` dependency does. The `joi`
-package (version 18) is a different copy and cannot be used for rules.
+Build the rules with `SenecaJoi.Joi`, the plugin's own copy of `joi` 18.
+Joi refuses to combine schemas from different Joi versions (`Cannot mix
+different versions of joi schemas`). `require('joi')` also works when it
+resolves to exactly the same version. The retired package `@hapi/joi` is a
+different version and cannot be used for rules.
 
 ## 2. Put the rules in the pattern
 
